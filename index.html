@@ -1,0 +1,2375 @@
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Il Codice Segreto</title>
+
+
+<style>
+
+/* =====================================================
+   IMPOSTAZIONI GENERALI
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background: #000;
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    transition:
+        background 0.5s ease;
+}
+
+
+/* =====================================================
+   CONTENITORE PRINCIPALE
+   ===================================================== */
+
+.container {
+
+    width: min(92%, 720px);
+
+    padding: 45px 30px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    border:
+        1px solid rgba(255,255,255,0.2);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,0.7);
+
+    animation:
+        comparsa 0.7s ease;
+
+}
+
+
+/* =====================================================
+   TITOLO
+   ===================================================== */
+
+h1 {
+
+    margin-top: 0;
+
+    margin-bottom: 15px;
+
+    font-size:
+        clamp(28px, 6vw, 44px);
+
+}
+
+
+.sottotitolo {
+
+    color: #ccc;
+
+    font-size: 17px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =====================================================
+   PULSANTE RICOMINCIA
+   ===================================================== */
+
+#ricomincia {
+
+    position: fixed;
+
+    top: 20px;
+
+    right: 20px;
+
+    width: 58px;
+
+    height: 58px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    border:
+        2px solid
+        rgba(255,255,255,0.5);
+
+    background:
+        rgba(255,255,255,0.12);
+
+    color: white;
+
+    font-size: 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    z-index: 1000;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.5);
+
+    transition:
+        transform 0.4s ease,
+        background 0.3s ease;
+}
+
+
+#ricomincia:hover {
+
+    transform:
+        rotate(180deg)
+        scale(1.1);
+
+    background:
+        rgba(255,255,255,0.25);
+
+}
+
+
+/* =====================================================
+   PROGRESSO
+   ===================================================== */
+
+.progresso-box {
+
+    margin-bottom: 20px;
+
+    color: #aaa;
+
+    font-size: 15px;
+
+}
+
+
+#progresso {
+
+    color: white;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   BOTTONI COLORI
+   ===================================================== */
+
+.colori {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+button {
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: white;
+
+    padding:
+        14px 22px;
+
+    border-radius: 12px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+
+}
+
+
+button:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    filter:
+        brightness(1.15);
+
+}
+
+
+button:active {
+
+    transform:
+        scale(0.95);
+
+}
+
+
+/* =====================================================
+   COLORI
+   ===================================================== */
+
+.rosso {
+
+    background: #e53935;
+
+    box-shadow:
+        0 5px 20px
+        rgba(229,57,53,0.4);
+
+}
+
+
+.blu {
+
+    background: #1e88e5;
+
+    box-shadow:
+        0 5px 20px
+        rgba(30,136,229,0.4);
+
+}
+
+
+.verde {
+
+    background: #43a047;
+
+    box-shadow:
+        0 5px 20px
+        rgba(67,160,71,0.4);
+
+}
+
+
+.arancione {
+
+    background: #fb8c00;
+
+    box-shadow:
+        0 5px 20px
+        rgba(251,140,0,0.4);
+
+}
+
+
+.viola {
+
+    background: #8e24aa;
+
+    box-shadow:
+        0 5px 20px
+        rgba(142,36,170,0.4);
+
+}
+
+
+/* =====================================================
+   MESSAGGIO
+   ===================================================== */
+
+#messaggio {
+
+    min-height: 25px;
+
+    margin: 15px 0;
+
+    font-weight: bold;
+
+}
+
+
+.errore {
+
+    color: #ff5252;
+
+}
+
+
+.successo {
+
+    color: #69f0ae;
+
+}
+
+
+/* =====================================================
+   INDIZI
+   ===================================================== */
+
+#bottoneIndizio {
+
+    background: #222;
+
+    color: #ffd740;
+
+    border:
+        1px solid #ffd740;
+
+    padding:
+        10px 18px;
+
+    font-size: 14px;
+
+}
+
+
+#bottoneIndizio:hover {
+
+    background: #ffd740;
+
+    color: #222;
+
+}
+
+
+#indizio {
+
+    min-height: 45px;
+
+    margin-top: 15px;
+
+    color: #ffd740;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    font-style: italic;
+
+}
+
+
+/* =====================================================
+   PULSANTE FINALE
+   ===================================================== */
+
+#bottonePagina {
+
+    display: none;
+
+    margin-top: 20px;
+
+    padding:
+        18px 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff1744,
+            #d50000
+        );
+
+    box-shadow:
+        0 8px 30px
+        rgba(255,0,0,0.5);
+
+    animation:
+        comparsa 0.6s ease,
+        lampeggiaBottone 1.2s infinite alternate;
+
+}
+
+
+@keyframes lampeggiaBottone {
+
+    from {
+
+        box-shadow:
+            0 8px 25px
+            rgba(255,0,0,0.4);
+
+    }
+
+    to {
+
+        box-shadow:
+            0 8px 55px
+            rgba(255,0,0,1);
+
+    }
+
+}
+
+
+/* =====================================================
+   SECONDA SCHERMATA
+   ===================================================== */
+
+#secondaPagina {
+
+    display: none;
+
+    position: relative;
+
+    overflow: visible;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #300008 0%,
+            #100000 45%,
+            #000 100%
+        );
+
+    border:
+        2px solid #ff1744;
+
+    box-shadow:
+
+        0 0 30px
+        rgba(255,0,0,0.5),
+
+        0 0 80px
+        rgba(255,0,0,0.25);
+
+    animation:
+        schermataCattiva
+        0.7s ease;
+
+}
+
+
+@keyframes schermataCattiva {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(0.7)
+            rotate(-2deg);
+
+    }
+
+    60% {
+
+        transform:
+            scale(1.04)
+            rotate(1deg);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(0deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   TITOLO CATTIVO
+   ===================================================== */
+
+#secondaPagina h1 {
+
+    color: #ff1744;
+
+    font-size:
+        clamp(28px, 6vw, 50px);
+
+    text-shadow:
+
+        0 0 10px #ff1744,
+
+        0 0 30px #ff0000,
+
+        0 0 60px #ff0000;
+
+    animation:
+        testoCattivo
+        1.5s infinite alternate;
+
+}
+
+
+@keyframes testoCattivo {
+
+    from {
+
+        text-shadow:
+
+            0 0 10px #ff1744,
+
+            0 0 25px #ff0000;
+
+    }
+
+    to {
+
+        text-shadow:
+
+            0 0 20px #ff1744,
+
+            0 0 50px #ff0000,
+
+            0 0 80px #ff0000;
+
+    }
+
+}
+
+
+/* =====================================================
+   ERROR 407
+   ===================================================== */
+
+.errore-codice {
+
+    display: inline-block;
+
+    margin:
+        5px 0 20px;
+
+    padding:
+        10px 18px;
+
+    background: #160000;
+
+    border:
+        1px solid #ff1744;
+
+    border-radius: 10px;
+
+    color: #ff5252;
+
+    font-family: monospace;
+
+    box-shadow:
+        0 0 15px
+        rgba(255,0,0,0.5);
+
+}
+
+
+.messaggio-cattivo {
+
+    color: #ffb3b3;
+
+    font-size: 19px;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+
+}
+
+
+.messaggio-cattivo strong {
+
+    color: white;
+
+}
+
+
+.avviso {
+
+    color: #ff1744;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =====================================================
+   BOTTONE TORNA INDIETRO
+   ===================================================== */
+
+#tornaIndietro {
+
+    background: white;
+
+    color: #111;
+
+    box-shadow:
+        0 5px 20px
+        rgba(255,255,255,0.2);
+
+}
+
+
+#tornaIndietro:hover {
+
+    background: #eee;
+
+}
+
+
+/* =====================================================
+   🚨 LED D'ALLARME
+   SOLO SECONDA SCHERMATA
+   ===================================================== */
+
+.led {
+
+    position: absolute;
+
+    top: 50%;
+
+    width: 70px;
+
+    height: 95px;
+
+    transform:
+        translateY(-50%);
+
+    background:
+        linear-gradient(
+            to bottom,
+            #222 0%,
+            #111 35%,
+            #050505 100%
+        );
+
+    border:
+        3px solid #333;
+
+    border-radius:
+        18px 18px 12px 12px;
+
+    box-shadow:
+        0 8px 15px
+        rgba(0,0,0,0.8);
+
+    z-index: 20;
+
+    animation:
+        vibrazione
+        0.7s infinite alternate;
+
+}
+
+
+/* =====================================================
+   POSIZIONE LED
+   ===================================================== */
+
+.ledSinistra {
+
+    left: -38px;
+
+}
+
+
+.ledDestra {
+
+    right: -38px;
+
+    animation-delay:
+        0.35s;
+
+}
+
+
+/* =====================================================
+   CUPOLA ROSSA
+   ===================================================== */
+
+.cupola {
+
+    position: absolute;
+
+    top: 10px;
+
+    left: 8px;
+
+    width: 48px;
+
+    height: 55px;
+
+    border-radius:
+        50% 50% 35% 35%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7777 0%,
+            #ff0000 35%,
+            #8b0000 75%,
+            #300000 100%
+        );
+
+    border:
+        2px solid #ff5555;
+
+    box-shadow:
+
+        inset 5px 5px 10px
+        rgba(255,255,255,0.35),
+
+        inset -8px -8px 15px
+        rgba(0,0,0,0.5),
+
+        0 0 15px #ff0000,
+
+        0 0 35px #ff0000,
+
+        0 0 70px
+        rgba(255,0,0,0.8);
+
+    animation:
+        lampeggiante
+        0.7s infinite
+        steps(2);
+
+}
+
+
+/* =====================================================
+   BAGLIORE LED
+   ===================================================== */
+
+.luce {
+
+    position: absolute;
+
+    top: 5px;
+
+    left: 2px;
+
+    width: 62px;
+
+    height: 70px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,0,0,0.15);
+
+    filter:
+        blur(12px);
+
+    animation:
+        raggioRosso
+        0.7s infinite alternate;
+
+}
+
+
+/* =====================================================
+   BASE LED
+   ===================================================== */
+
+.led::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -10px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 82px;
+
+    height: 15px;
+
+    border-radius: 50%;
+
+    background: #050505;
+
+    border:
+        2px solid #333;
+
+    box-shadow:
+        0 5px 10px
+        rgba(0,0,0,0.8);
+
+}
+
+
+/* =====================================================
+   ANIMAZIONE LUCE
+   ===================================================== */
+
+@keyframes lampeggiante {
+
+    0% {
+
+        filter:
+            brightness(0.35);
+
+        box-shadow:
+
+            inset 5px 5px 10px
+            rgba(255,255,255,0.15),
+
+            0 0 5px #550000;
+
+    }
+
+    100% {
+
+        filter:
+            brightness(2);
+
+        box-shadow:
+
+            inset 5px 5px 10px
+            rgba(255,255,255,0.5),
+
+            0 0 20px #ff0000,
+
+            0 0 50px #ff0000,
+
+            0 0 100px #ff0000,
+
+            0 0 150px
+            rgba(255,0,0,0.6);
+
+    }
+
+}
+
+
+/* =====================================================
+   RAGGIO ROSSO
+   ===================================================== */
+
+@keyframes raggioRosso {
+
+    0% {
+
+        opacity: 0.05;
+
+        transform:
+            scale(0.7);
+
+    }
+
+    100% {
+
+        opacity: 0.8;
+
+        transform:
+            scale(1.8);
+
+    }
+
+}
+
+
+/* =====================================================
+   VIBRAZIONE LED
+   ===================================================== */
+
+@keyframes vibrazione {
+
+    0% {
+
+        transform:
+            translateY(-50%)
+            rotate(-1deg);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(-50%)
+            rotate(1deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   ANIMAZIONI GENERALI
+   ===================================================== */
+
+@keyframes comparsa {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   SHAKE
+   ===================================================== */
+
+.shake {
+
+    animation:
+        shake 0.4s;
+
+}
+
+
+@keyframes shake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    50% {
+        transform: translateX(10px);
+    }
+
+    75% {
+        transform: translateX(-10px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =====================================================
+   VITTORIA
+   ===================================================== */
+
+.vittoria {
+
+    animation:
+        vittoria 1s ease;
+
+}
+
+
+@keyframes vittoria {
+
+    0% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.08);
+    }
+
+    60% {
+        transform: scale(0.97);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =====================================================
+   PARTICELLE
+   ===================================================== */
+
+.particella {
+
+    position: fixed;
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation:
+        esplosione
+        1.5s ease-out
+        forwards;
+
+}
+
+
+@keyframes esplosione {
+
+    from {
+
+        opacity: 1;
+
+        transform:
+            translate(0,0)
+            scale(1);
+
+    }
+
+    to {
+
+        opacity: 0;
+
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            scale(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+
+        padding:
+            35px 20px;
+
+    }
+
+
+    button {
+
+        padding:
+            13px 17px;
+
+        font-size: 14px;
+
+    }
+
+
+    .colori {
+
+        gap: 8px;
+
+    }
+
+
+    #ricomincia {
+
+        top: 12px;
+
+        right: 12px;
+
+        width: 50px;
+
+        height: 50px;
+
+        font-size: 21px;
+
+    }
+
+
+    /* LED PIÙ PICCOLI SUL TELEFONO */
+
+    .led {
+
+        width: 50px;
+
+        height: 75px;
+
+    }
+
+
+    .ledSinistra {
+
+        left: -27px;
+
+    }
+
+
+    .ledDestra {
+
+        right: -27px;
+
+    }
+
+
+    .cupola {
+
+        width: 34px;
+
+        height: 43px;
+
+        left: 5px;
+
+    }
+
+
+    .luce {
+
+        width: 45px;
+
+        height: 55px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PULSANTE RICOMINCIA
+     ===================================================== -->
+
+<button
+    id="ricomincia"
+    onclick="ricominciaPartita()"
+    title="Ricomincia partita"
+>
+
+    🔄
+
+</button>
+
+
+
+<!-- =====================================================
+     PAGINA PRINCIPALE
+     ===================================================== -->
+
+<div
+    class="container"
+    id="paginaPrincipale"
+>
+
+
+    <h1>
+
+        🔐 Il Codice Segreto
+
+    </h1>
+
+
+    <div class="sottotitolo">
+
+        La sequenza cambia ad ogni partita...
+        buona fortuna 😈
+
+    </div>
+
+
+    <div class="progresso-box">
+
+        Progresso:
+
+        <span id="progresso">
+
+            0 / 5
+
+        </span>
+
+    </div>
+
+
+    <!-- BOTTONI COLORI -->
+
+    <div class="colori">
+
+
+        <button
+            class="rosso"
+            onclick="
+                cliccaColore(
+                    'rosso',
+                    '#e53935'
+                )
+            "
+        >
+
+            🔴 Rosso
+
+        </button>
+
+
+        <button
+            class="blu"
+            onclick="
+                cliccaColore(
+                    'blu',
+                    '#1e88e5'
+                )
+            "
+        >
+
+            🔵 Blu
+
+        </button>
+
+
+        <button
+            class="verde"
+            onclick="
+                cliccaColore(
+                    'verde',
+                    '#43a047'
+                )
+            "
+        >
+
+            🟢 Verde
+
+        </button>
+
+
+        <button
+            class="arancione"
+            onclick="
+                cliccaColore(
+                    'arancione',
+                    '#fb8c00'
+                )
+            "
+        >
+
+            🟠 Arancione
+
+        </button>
+
+
+        <button
+            class="viola"
+            onclick="
+                cliccaColore(
+                    'viola',
+                    '#8e24aa'
+                )
+            "
+        >
+
+            🟣 Viola
+
+        </button>
+
+
+    </div>
+
+
+    <!-- MESSAGGIO -->
+
+    <div id="messaggio">
+
+        Trova la sequenza... 👀
+
+    </div>
+
+
+    <!-- INDIZIO -->
+
+    <button
+        id="bottoneIndizio"
+        onclick="mostraIndizio()"
+    >
+
+        🔍 Trova un indizio
+
+    </button>
+
+
+    <div id="indizio"></div>
+
+
+    <!-- PULSANTE FINALE -->
+
+    <button
+        id="bottonePagina"
+        onclick="apriPagina()"
+    >
+
+        🚨 CONTRADDIRE GIOVANNA 🚨
+
+    </button>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     SECONDA PAGINA
+     ===================================================== -->
+
+<div
+    class="container"
+    id="secondaPagina"
+>
+
+
+    <!-- LED SINISTRO -->
+
+    <div
+        class="led ledSinistra"
+    >
+
+        <div class="cupola"></div>
+
+        <div class="luce"></div>
+
+    </div>
+
+
+    <!-- LED DESTRO -->
+
+    <div
+        class="led ledDestra"
+    >
+
+        <div class="cupola"></div>
+
+        <div class="luce"></div>
+
+    </div>
+
+
+
+    <div class="errore-codice">
+
+        ⚠ ERROR 407 //
+        ACCESSO NEGATO ⚠
+
+    </div>
+
+
+    <h1>
+
+        LEI HA SEMPRE RAGIONE.
+
+    </h1>
+
+
+    <div class="messaggio-cattivo">
+
+        Hai davvero pensato
+
+        <strong>
+            di poterle dare torto?
+        </strong>
+
+        <br><br>
+
+        Che coraggio.
+
+        <br>
+
+        Ma la realtà è una sola...
+
+        <br><br>
+
+        <strong>
+            TU HAI TORTO.
+        </strong>
+
+    </div>
+
+
+    <div class="avviso">
+
+        ⚠ NON PROVARE A DISCUTERE ⚠
+
+    </div>
+
+
+    <button
+        id="tornaIndietro"
+        onclick="
+            tornaAllaPaginaPrincipale()
+        "
+    >
+
+        ← Torna indietro...
+        se ne hai il coraggio
+
+    </button>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   VARIABILI
+   ===================================================== */
+
+let sequenzaSegreta = [];
+
+let posizione = 0;
+
+let indiziUsati = [];
+
+
+
+/* =====================================================
+   GENERAZIONE SEQUENZA
+   ===================================================== */
+
+function generaSequenza() {
+
+
+    /*
+       I PRIMI 4 COLORI
+       VENGONO MISCHIATI
+    */
+
+    let colori = [
+
+        "rosso",
+
+        "blu",
+
+        "verde",
+
+        "arancione"
+
+    ];
+
+
+    for (
+
+        let i = colori.length - 1;
+
+        i > 0;
+
+        i--
+
+    ) {
+
+
+        const j =
+
+            Math.floor(
+                Math.random()
+                * (i + 1)
+            );
+
+
+        [
+
+            colori[i],
+
+            colori[j]
+
+        ] = [
+
+            colori[j],
+
+            colori[i]
+
+        ];
+
+    }
+
+
+    /*
+       IL VIOLA È SEMPRE ULTIMO
+    */
+
+    colori.push(
+        "viola"
+    );
+
+
+    sequenzaSegreta =
+        colori;
+
+}
+
+
+
+/* =====================================================
+   SUONI
+   ===================================================== */
+
+function suono(
+    frequenza,
+    durata
+) {
+
+
+    const AudioContext =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+
+    if (!AudioContext) {
+
+        return;
+
+    }
+
+
+    const audio =
+        new AudioContext();
+
+
+    const oscillatore =
+        audio.createOscillator();
+
+
+    const volume =
+        audio.createGain();
+
+
+    oscillatore.connect(volume);
+
+    volume.connect(audio.destination);
+
+
+    oscillatore.frequency.value =
+        frequenza;
+
+
+    oscillatore.type =
+        "sine";
+
+
+    volume.gain.setValueAtTime(
+
+        0.15,
+
+        audio.currentTime
+
+    );
+
+
+    volume.gain.exponentialRampToValueAtTime(
+
+        0.001,
+
+        audio.currentTime + durata
+
+    );
+
+
+    oscillatore.start();
+
+
+    oscillatore.stop(
+
+        audio.currentTime + durata
+
+    );
+
+}
+
+
+
+function suonoCorretto() {
+
+    suono(
+        700,
+        0.15
+    );
+
+}
+
+
+
+function suonoErrore() {
+
+    suono(
+        150,
+        0.3
+    );
+
+}
+
+
+
+function suonoVittoria() {
+
+
+    suono(
+        600,
+        0.15
+    );
+
+
+    setTimeout(
+        () => suono(
+            800,
+            0.15
+        ),
+        150
+    );
+
+
+    setTimeout(
+        () => suono(
+            1000,
+            0.25
+        ),
+        300
+    );
+
+}
+
+
+
+/* =====================================================
+   RICOMINCIA
+   ===================================================== */
+
+function ricominciaPartita() {
+
+
+    generaSequenza();
+
+
+    posizione = 0;
+
+
+    indiziUsati = [];
+
+
+    aggiornaProgresso();
+
+
+    document.getElementById(
+        "bottonePagina"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "bottoneIndizio"
+    ).style.display =
+        "inline-block";
+
+
+    document.getElementById(
+        "indizio"
+    ).innerHTML =
+        "";
+
+
+    document.getElementById(
+        "messaggio"
+    ).innerHTML =
+        "🎲 Nuova sequenza generata...";
+
+
+    document.getElementById(
+        "messaggio"
+    ).className =
+        "";
+
+
+    document.body.style.background =
+        "#000";
+
+
+    const bottone =
+        document.getElementById(
+            "ricomincia"
+        );
+
+
+    bottone.style.transform =
+        "rotate(360deg)";
+
+
+    setTimeout(
+        () => {
+
+            bottone.style.transform =
+                "";
+
+        },
+        500
+    );
+
+
+    suono(
+        400,
+        0.12
+    );
+
+}
+
+
+
+/* =====================================================
+   CLICCA COLORE
+   ===================================================== */
+
+function cliccaColore(
+    colore,
+    sfondo
+) {
+
+
+    document.body.style.background =
+        sfondo;
+
+
+    if (
+        colore ===
+        sequenzaSegreta[posizione]
+    ) {
+
+
+        posizione++;
+
+
+        aggiornaProgresso();
+
+
+        suonoCorretto();
+
+
+        if (
+            posizione ===
+            sequenzaSegreta.length
+        ) {
+
+
+            sequenzaCompletata();
+
+
+        } else {
+
+
+            document.getElementById(
+                "messaggio"
+            ).innerHTML =
+                "✔️ Corretto! Continua...";
+
+
+            document.getElementById(
+                "messaggio"
+            ).className =
+                "successo";
+
+        }
+
+
+    } else {
+
+
+        sequenzaSbagliata();
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SEQUENZA SBAGLIATA
+   ===================================================== */
+
+function sequenzaSbagliata() {
+
+
+    posizione = 0;
+
+
+    indiziUsati = [];
+
+
+    aggiornaProgresso();
+
+
+    suonoErrore();
+
+
+    const messaggio =
+        document.getElementById(
+            "messaggio"
+        );
+
+
+    messaggio.innerHTML =
+        "❌ SBAGLIATO! Tutto da capo!";
+
+
+    messaggio.className =
+        "errore";
+
+
+    document.getElementById(
+        "indizio"
+    ).innerHTML =
+        "";
+
+
+    const container =
+        document.getElementById(
+            "paginaPrincipale"
+        );
+
+
+    container.classList.remove(
+        "shake"
+    );
+
+
+    void container.offsetWidth;
+
+
+    container.classList.add(
+        "shake"
+    );
+
+
+    setTimeout(
+        () => {
+
+            messaggio.innerHTML =
+                "Riprova... 👀";
+
+            messaggio.className =
+                "";
+
+        },
+        1500
+    );
+
+}
+
+
+
+/* =====================================================
+   AGGIORNA PROGRESSO
+   ===================================================== */
+
+function aggiornaProgresso() {
+
+
+    document.getElementById(
+        "progresso"
+    ).innerText =
+
+        posizione
+        + " / "
+        + sequenzaSegreta.length;
+
+}
+
+
+
+/* =====================================================
+   INDIZI
+   ===================================================== */
+
+function mostraIndizio() {
+
+
+    if (
+        posizione >=
+        sequenzaSegreta.length
+    ) {
+
+        return;
+
+    }
+
+
+    const prossimo =
+        sequenzaSegreta[posizione];
+
+
+    const indizi = {
+
+
+        rosso: [
+
+            "🔥 Un colore caldo e intenso...",
+
+            "❤️ È spesso associato alla passione...",
+
+            "🌹 Pensa a una rosa...",
+
+            "🍎 Pensa a una mela molto matura...",
+
+            "🚨 È il colore tipico degli allarmi...",
+
+            "🔥 È il colore preferito di Giovanna..."
+
+        ],
+
+
+        blu: [
+
+            "❄️ Un colore freddo e profondo...",
+
+            "🌌 Pensa al cielo durante la notte...",
+
+            "💧 Pensa all'acqua...",
+
+            "🐳 Pensa a qualcosa che vive nell'oceano...",
+
+            "🌊 Il mare può darti una mano...",
+
+            "🔵 È proprio il colore di questo pulsante..."
+
+        ],
+
+
+        verde: [
+
+            "🌱 Un colore che trovi spesso in natura...",
+
+            "🌳 Guarda mentalmente le foglie degli alberi...",
+
+            "🍀 È associato alla fortuna...",
+
+            "🐸 Anche una rana potrebbe aiutarti...",
+
+            "🥦 Pensa a un broccolo...",
+
+            "🟢 È proprio il colore di questo pulsante..."
+
+        ],
+
+
+        arancione: [
+
+            "🔥 Un colore caldo e molto acceso...",
+
+            "🍊 Pensa a un agrume...",
+
+            "🥕 Anche una carota può aiutarti...",
+
+            "🌅 Guarda mentalmente un tramonto molto acceso...",
+
+            "🦊 Pensa al colore del pelo di una volpe...",
+
+            "🟠 È proprio il colore di questo pulsante..."
+
+        ],
+
+
+        viola: [
+
+            "🔮 Un colore molto misterioso...",
+
+            "💜 È spesso associato alla magia...",
+
+            "👑 È stato associato alla regalità...",
+
+            "🍇 Pensa all'uva molto scura...",
+
+            "🪻 Pensa a un fiore dai colori particolari...",
+
+            "🟣 È proprio il colore di questo pulsante..."
+
+        ]
+
+    };
+
+
+    if (
+        !indiziUsati[posizione]
+    ) {
+
+        indiziUsati[posizione] =
+            [];
+
+    }
+
+
+    const usati =
+        indiziUsati[posizione];
+
+
+    if (
+        usati.length >=
+        indizi[prossimo].length
+    ) {
+
+
+        document.getElementById(
+            "indizio"
+        ).innerHTML =
+
+            "🕵️ Hai già scoperto tutti gli indizi per questo colore!";
+
+        return;
+
+    }
+
+
+    let indiceCasuale;
+
+
+    do {
+
+        indiceCasuale =
+
+            Math.floor(
+
+                Math.random()
+                * indizi[prossimo].length
+
+            );
+
+    }
+
+    while (
+        usati.includes(
+            indiceCasuale
+        )
+    );
+
+
+    usati.push(
+        indiceCasuale
+    );
+
+
+    document.getElementById(
+        "indizio"
+    ).innerHTML =
+
+        "🕵️ "
+        + indizi[
+            prossimo
+        ][
+            indiceCasuale
+        ];
+
+}
+
+
+
+/* =====================================================
+   VITTORIA
+   ===================================================== */
+
+function sequenzaCompletata() {
+
+
+    suonoVittoria();
+
+
+    const container =
+        document.getElementById(
+            "paginaPrincipale"
+        );
+
+
+    container.classList.add(
+        "vittoria"
+    );
+
+
+    const messaggio =
+        document.getElementById(
+            "messaggio"
+        );
+
+
+    messaggio.innerHTML =
+        "🎉 COMBINAZIONE TROVATA! 🎉";
+
+
+    messaggio.className =
+        "successo";
+
+
+    document.getElementById(
+        "indizio"
+    ).innerHTML =
+        "🔓 Hai sbloccato il pulsante proibito...";
+
+
+    document.getElementById(
+        "bottoneIndizio"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "bottonePagina"
+    ).style.display =
+        "inline-block";
+
+
+    creaParticelle();
+
+}
+
+
+
+/* =====================================================
+   PARTICELLE
+   ===================================================== */
+
+function creaParticelle() {
+
+
+    const colori = [
+
+        "#ff1744",
+
+        "#2979ff",
+
+        "#00e676",
+
+        "#ffea00",
+
+        "#d500f9"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 60;
+        i++
+    ) {
+
+
+        const particella =
+            document.createElement(
+                "div"
+            );
+
+
+        particella.className =
+            "particella";
+
+
+        particella.style.background =
+
+            colori[
+                Math.floor(
+                    Math.random()
+                    * colori.length
+                )
+            ];
+
+
+        particella.style.left =
+            "50%";
+
+
+        particella.style.top =
+            "50%";
+
+
+        const x =
+
+            (Math.random() - 0.5)
+            * 700;
+
+
+        const y =
+
+            (Math.random() - 0.5)
+            * 600;
+
+
+        particella.style.setProperty(
+            "--x",
+            x + "px"
+        );
+
+
+        particella.style.setProperty(
+            "--y",
+            y + "px"
+        );
+
+
+        document.body.appendChild(
+            particella
+        );
+
+
+        setTimeout(
+            () => {
+
+                particella.remove();
+
+            },
+            1600
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   APRI SECONDA SCHERMATA
+   ===================================================== */
+
+function apriPagina() {
+
+
+    document.getElementById(
+        "paginaPrincipale"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "secondaPagina"
+    ).style.display =
+        "block";
+
+
+    document.body.style.background =
+        "#000";
+
+
+    /*
+       NASCONDE IL PULSANTE
+       RICOMINCIA
+    */
+
+    document.getElementById(
+        "ricomincia"
+    ).style.display =
+        "none";
+
+
+    /*
+       SUONO DI ERRORE
+    */
+
+    suono(
+        100,
+        0.5
+    );
+
+}
+
+
+
+/* =====================================================
+   TORNA ALLA PRIMA SCHERMATA
+   ===================================================== */
+
+function tornaAllaPaginaPrincipale() {
+
+
+    document.getElementById(
+        "secondaPagina"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "paginaPrincipale"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "ricomincia"
+    ).style.display =
+        "flex";
+
+
+    document.body.style.background =
+        "#000";
+
+
+    ricominciaPartita();
+
+}
+
+
+
+/* =====================================================
+   AVVIO DEL GIOCO
+   ===================================================== */
+
+generaSequenza();
+
+aggiornaProgresso();
+
+</script>
+
+</body>
+
+</html>
